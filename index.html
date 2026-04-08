@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ashirwad Message Automation System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+      </div>
+      <h1>Ashirwad Message Automation System</h1>
+    </header>
+
+    <main class="main">
+      <!-- Upload Section -->
+      <section class="upload-section">
+        <div class="upload-card" id="excel-upload">
+          <div class="upload-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <path d="M8 13h2"></path>
+              <path d="M8 17h2"></path>
+              <path d="M14 13h2"></path>
+              <path d="M14 17h2"></path>
+            </svg>
+          </div>
+          <h3>Upload Excel File</h3>
+          <p>Drag and drop or click to upload .xlsx file with phone numbers</p>
+          <input type="file" id="excel-input" accept=".xlsx,.xls" hidden>
+          <button class="upload-btn">
+            Choose File
+            </button>
+          <span class="file-name" id="excel-file-name"></span>
+        </div>
+
+        <div class="upload-card" id="pdf-upload">
+          <div class="upload-icon pdf-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <path d="M10 12a1 1 0 0 0-1 1v1a1 1 0 0 1-1 1 1 1 0 0 1 1 1v1a1 1 0 0 0 1 1"></path>
+              <path d="M14 18a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1 1 1 0 0 1-1-1v-1a1 1 0 0 0-1-1"></path>
+            </svg>
+          </div>
+          <h3>Upload PDF File</h3>
+          <p>Drag and drop or click to upload Ashirwad Letter PDF</p>
+          <input type="file" id="pdf-input" accept=".pdf" hidden>
+            <button class="upload-btn">
+              Choose File
+            </button>
+          <span class="file-name" id="pdf-file-name"></span>
+        </div>
+      </section>
+
+      <!-- Message Section -->
+      <section class="message-section">
+        <div class="message-card">
+          <h3>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+            Message Content
+          </h3>
+          <textarea 
+              id="message-input"
+              placeholder="Enter your WhatsApp message here..."
+              rows="5"
+              required
+              ></textarea>
+          <div class="char-count">
+            <span id="char-count">0</span> characters
+          </div>
+        </div>
+      </section>
+
+      <!-- Send Button -->
+      <section class="action-section">
+        <button class="send-btn" id="send-btn" disabled>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+          Send Messages
+        </button>
+      </section>
+
+      <!-- Status Section -->
+      <section class="status-section" id="status-section">
+        <div class="status-card">
+          <h3>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+            </svg>
+            Status
+          </h3>
+          
+          <div class="progress-container">
+            <div class="progress-header">
+              <span>Progress</span>
+              <span id="progress-percent">0%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-item">
+              <span class="stat-label">Total</span>
+              <span class="stat-value" id="total-count">0</span>
+            </div>
+            <div class="stat-item sent">
+              <span class="stat-label">Sent</span>
+              <span class="stat-value" id="sent-count">0</span>
+            </div>
+            <div class="stat-item failed">
+              <span class="stat-label">Failed</span>
+              <span class="stat-value" id="failed-count">0</span>
+            </div>
+            <div class="stat-item pending">
+              <span class="stat-label">Pending</span>
+              <span class="stat-value" id="pending-count">0</span>
+            </div>
+          </div>
+
+          <div class="failed-list" id="failed-list" style="display: none;">
+            <h4>Failed Numbers</h4>
+            <ul id="failed-numbers"></ul>
+          </div>
+
+          <div class="status-message" id="status-message">
+            Ready to send messages
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Ashirwad Message Automation System</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

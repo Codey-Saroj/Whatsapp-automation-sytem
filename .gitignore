@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+env/
+venv/
+
+uploads/
+node_modules/
+
+*.xlsx
+*.xls
+*.pdf
+
+.DS_Store
